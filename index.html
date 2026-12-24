@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finn – AI expense manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Finn</h1>
+    <div class="months">
+      <button id="prev" aria-label="Previous month">‹</button>
+      <strong id="monthName" style="min-width:130px;text-align:center"></strong>
+      <button id="next" aria-label="Next month">›</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="label">Left to spend this month</div>
+    <div class="left num" id="left"></div>
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar" role="img" aria-label="Spending by category"></div>
+    <div class="markerlbl" id="markerLbl"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Add an expense</h2>
+    <div class="add">
+      <input id="quick" placeholder="Type it like: swiggy 350, uber 180 yesterday, +salary 40000" aria-label="Describe a transaction" autocomplete="off">
+      <button class="primary" id="addBtn">Add</button>
+    </div>
+    <p class="hint" id="parsed">Finn picks the category and date from your words. Start with + for income.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Insights</h2>
+      <ul class="insights" id="insights"></ul>
+      <div class="ai">
+        <button id="aiBtn">Get AI advice</button>
+        <p id="aiText" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="card"><h2>Category budgets</h2><div id="budgets"></div></section>
+  </div>
+
+  <section class="card">
+    <h2>Transactions</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Date</th><th>Description</th><th>Category</th><th style="text-align:right">Amount</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="empty" id="empty" hidden>No transactions this month. Add one above, or load sample data.</div>
+  </section>
+
+  <footer>
+    <a href="/api/export.csv" download><button>Export CSV</button></a>
+    <button id="demo">Load sample data</button>
+    <button id="reset">Clear all data</button>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

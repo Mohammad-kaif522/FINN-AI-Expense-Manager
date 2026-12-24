@@ -1,0 +1,54 @@
+:root{--bg:#eef2f0;--card:#fff;--ink:#14231f;--mute:#5d6e68;--line:#d8e0dc;--brand:#0f5c4d;--brand-ink:#fff;--bad:#b8423a;--good:#2e7d5b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1714;--card:#16231f;--ink:#e6efeb;--mute:#97a9a2;--line:#27382f;--brand:#4cc3a6;--brand-ink:#08201a;--bad:#ef7d74;--good:#5fd0a0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,.num{font-family:"Bricolage Grotesque",Figtree,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h1{font-size:28px;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 12px;font-weight:700}
+.months{display:flex;align-items:center;gap:8px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.hero .label{color:var(--mute);font-size:14px}
+.hero .left{font-size:clamp(40px,9vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:2px 0 14px}
+.left.neg{color:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:16px}
+.stats b{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;font-size:20px;display:block}
+.stats span{color:var(--mute);font-size:14px}
+.bar{position:relative;height:26px;border-radius:6px;background:var(--bg);display:flex;overflow:visible}
+.bar i{display:block;height:100%}
+.bar i:first-child{border-radius:6px 0 0 6px}
+.marker{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px}
+.markerlbl{font-size:13px;color:var(--mute);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.add input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.insights{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.insights li{padding-left:14px;border-left:3px solid var(--brand)}
+.insights li.warn{border-color:var(--bad)}
+.budget{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
+.track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%}
+.limit{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline dotted;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.amt{text-align:right;font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;font-weight:700;white-space:nowrap}
+td.amt.in{color:var(--good)}
+td select{background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 4px;font-size:14px}
+.x{border:0;background:none;color:var(--mute);padding:2px 8px;font-size:18px}
+.wrap{overflow-x:auto}
+.empty{color:var(--mute);padding:14px 0}
+footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ai{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ai p{margin:10px 0 0;white-space:pre-wrap}
+.err{color:var(--bad)}
